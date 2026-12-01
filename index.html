@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Значение имени</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <p class="eyebrow">СПРАВОЧНИК ИМЁН</p>
+        <h1>Значение имени</h1>
+      </div>
+    </header>
+
+    <section class="intro card">
+      <p class="eyebrow">ИМЕНА И ИХ ИСТОРИЯ</p>
+      <h2>Узнай, что скрывает твоё имя</h2>
+      <p>Посмотри происхождение, значение и краткие формы имени. Выбранная карточка придёт сообщением в этот чат.</p>
+      <div class="intro-tags"><span>21 имя</span><span>История</span><span>Значения</span></div>
+    </section>
+
+    <section class="card search-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">ПОИСК</p><h2>Найти имя</h2></div>
+        <span class="section-icon">⌕</span>
+      </div>
+      <label class="field-label" for="nameInput">Введи имя или выбери из списка</label>
+      <input id="nameInput" type="text" autocomplete="off" list="nameOptions" placeholder="Например, Анна">
+      <datalist id="nameOptions"></datalist>
+      <button class="primary-button" id="searchButton" type="button">Подготовить карточку</button>
+      <p class="hint" id="searchHint">Можно вводить полную форму или распространённый вариант имени.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <div><p class="eyebrow">КАТАЛОГ</p><h2>Выбрать по категории</h2></div>
+        <span class="section-icon">⌘</span>
+      </div>
+      <div class="tab-row" role="group" aria-label="Категория имён">
+        <button class="tab active" type="button" data-gender="мужское">Мужские</button>
+        <button class="tab" type="button" data-gender="женское">Женские</button>
+      </div>
+      <div class="name-grid" id="nameGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="action-grid">
+      <button class="action-card" id="randomButton" type="button"><span class="action-icon">🎲</span><span><b>Случайное имя</b><small>Выбрать случайную карточку</small></span><span class="chevron">›</span></button>
+      <button class="action-card" id="historyButton" type="button"><span class="action-icon">📖</span><span><b>История имён</b><small>Как появились личные имена</small></span><span class="chevron">›</span></button>
+      <button class="action-card" id="aboutButton" type="button"><span class="action-icon">ℹ️</span><span><b>О проекте</b><small>Что содержит справочник</small></span><span class="chevron">›</span></button>
+    </section>
+
+    <section class="selected-card card" id="selectedCard" hidden>
+      <p class="eyebrow">ГОТОВО К ОТПРАВКЕ</p>
+      <h2 id="selectedTitle">Имя выбрано</h2>
+      <p id="selectedDescription">Нажми кнопку внизу, чтобы получить подробную карточку сообщением в Telegram.</p>
+      <button class="primary-button fallback-send" id="sendButton" type="button">Отправить карточку в чат</button>
+    </section>
+
+    <footer>Информация носит справочный характер и не определяет характер или судьбу человека.</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
